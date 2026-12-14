@@ -1,0 +1,34 @@
+@startuml
+title Factory Method: создание тары на складе
+
+interface Container {
+  +description() : String
+  +capacityLiters() : double
+}
+
+class Pallet
+class Barrel
+class IBC
+class Crate
+
+Container <|.. Pallet
+Container <|.. Barrel
+Container <|.. IBC
+Container <|.. Crate
+
+interface ContainerCreator {
+  +createContainer(capacityLiters) : Container
+}
+
+class PalletCreator
+class BarrelCreator
+class IBCCreator
+class CrateCreator
+
+ContainerCreator <|.. PalletCreator
+ContainerCreator <|.. BarrelCreator
+ContainerCreator <|.. IBCCreator
+ContainerCreator <|.. CrateCreator
+
+ContainerCreator ..> Container : создаёт
+@enduml

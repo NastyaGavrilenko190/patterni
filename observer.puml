@@ -1,0 +1,27 @@
+@startuml
+title Observer: оповещение о запасе ниже нормы
+
+interface StockListener {
+  +onStockLow(warehouseName, sku, currentQty, minQty)
+}
+
+class Warehouse {
+  -warehouseName : String
+  -listeners : List
+  +addListener(listener)
+  +removeListener(listener)
+  +checkStock(sku, currentQty, minQty)
+}
+
+class ClerkListener
+class PurchasingListener
+class ReportListener
+class SmsListener
+
+StockListener <|.. ClerkListener
+StockListener <|.. PurchasingListener
+StockListener <|.. ReportListener
+StockListener <|.. SmsListener
+
+Warehouse o--> StockListener : уведомляет
+@enduml
